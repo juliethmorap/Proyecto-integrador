@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Pedido - C&J Detalles</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/573502815300" class="whatsapp-float" target="_blank" aria-label="Chatear por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Encabezado -->
+    <header class="main-header">
+        <div class="header-content container">
+            <div class="logo">
+                <img src="./Logo C&J Transp.png" alt="Logo C&J Detalles" style="height: 180px;">
+            </div>
+            <nav class="user-options">
+                <span id="user-greeting" style="display: none;"></span>
+                <a href="login.html" id="login-link"><i class="fas fa-user"></i> Iniciar Sesión</a>
+                <a href="#" id="logout-link" style="display: none;"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                <a href="index.html"><i class="fas fa-shopping-cart"></i> Carrito</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menú -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="/index.html#inicio">Inicio</a></li>
+                <li><a href="./Quienessomos.html">Nuestra empresa</a></li>
+                <li><a href="/index.html#catalogo">Catálogo de Productos</a></li>
+                <li><a href="./contacto.html">Contacto</a></li>
+                <li><a href="testimonios.html">Testimonios</a></li>
+                <li><a href="/promociones.html">Promociones</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container page-content">
+        <h1 class="page-title">🛍️ Resumen de tu Pedido</h1>
+
+        <section class="checkout-grid">
+
+            <!-- 🧾 Resumen del Pedido -->
+            <div class="order-summary">
+                <h2><i class="fas fa-box"></i> Detalles del Pedido</h2>
+                <div id="cart-items"></div>
+                <div class="order-total"></div>
+            </div>
+
+            <!-- 🧍 Datos de Envío -->
+            <div class="shipping-info">
+                <h2><i class="fas fa-map-marker-alt"></i> Datos de Envío</h2>
+                <form action="#" method="POST" class="checkout-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono de Contacto</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion">Dirección de Entrega</label>
+                        <input type="text" id="direccion" name="direccion" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje Especial (Opcional)</label>
+                        <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+                    </div>
+
+                    <div class="payment-options">
+                        <h3><i class="fas fa-credit-card"></i> Métodos de Pago</h3>
+                        <button type="button" id="pay-online" class="btn-pago online"><i class="fas fa-globe"></i> Pago en Línea</button>
+                        <button type="button" id="pay-cash" class="btn-pago cash"><i class="fas fa-hand-holding-usd"></i> Pago Contraentrega</button>
+                    </div>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="main-footer">
+        <div class="footer-content container">
+            <div class="social-media">
+                <a href="https://wa.me/573502815300" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/cyjdetalles1" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="copyright">Copyright C&J Detalles - 2025. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script para mostrar carrito, totales y botones de pago -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Mostrar usuario logueado
+        const userGreeting = document.getElementById('user-greeting');
+        const loginLink = document.getElementById('login-link');
+        const logoutLink = document.getElementById('logout-link');
+        
+        function updateUserDisplay() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                if (userGreeting) {
+                    userGreeting.style.display = 'inline';
+                    userGreeting.textContent = `¡Hola, ${currentUser.fullName || currentUser.username}!`;
+                    userGreeting.style.marginRight = '10px';
+                    userGreeting.style.color = '#d4af37';
+                    userGreeting.style.fontWeight = 'bold';
+                }
+                if (loginLink) loginLink.style.display = 'none';
+                if (logoutLink) logoutLink.style.display = 'inline';
+            } else {
+                if (userGreeting) userGreeting.style.display = 'none';
+                if (loginLink) loginLink.style.display = 'inline';
+                if (logoutLink) logoutLink.style.display = 'none';
+            }
+        }
+        if (userGreeting || loginLink || logoutLink) updateUserDisplay();
+
+        if (logoutLink) {
+            logoutLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                updateUserDisplay();
+                window.location.href = 'index.html';
+            });
+        }
+
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartItemsContainer = document.getElementById("cart-items");
+        const totalContainer = document.querySelector(".order-total");
+        const payOnlineBtn = document.getElementById("pay-online");
+        const payCashBtn = document.getElementById("pay-cash");
+
+        const costoEnvio = 5000;
+
+        function renderCart() {
+            cartItemsContainer.innerHTML = "";
+            totalContainer.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<p style="text-align:center; color:#666;">Tu carrito está vacío 🛍️</p>`;
+                totalContainer.innerHTML = `<p><strong>Total:</strong> $0</p>`;
+                return 0;
+            }
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemSubtotal = item.price * item.quantity;
+                subtotal += itemSubtotal;
+
+                const itemHTML = `
+                    <div class="order-item">
+                        <div class="item-info">
+                            <h3>${item.name}</h3>
+                            <p>Cantidad: ${item.quantity}</p>
+                            <p>Precio unitario: $${item.price.toLocaleString('es-CO')}</p>
+                            <p><strong>Subtotal:</strong> $${itemSubtotal.toLocaleString('es-CO')}</p>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.insertAdjacentHTML("beforeend", itemHTML);
+            });
+
+            const total = subtotal + costoEnvio;
+            totalContainer.innerHTML = `
+                <p><strong>Subtotal:</strong> $${subtotal.toLocaleString('es-CO')}</p>
+                <p><strong>Envío:</strong> $${costoEnvio.toLocaleString('es-CO')}</p>
+                <p><strong>Total a pagar:</strong> $${total.toLocaleString('es-CO')}</p>
+            `;
+            return total;
+        }
+
+        const total = renderCart();
+
+        function handlePayment(method) {
+            if (cart.length === 0) {
+                alert("🛒 Tu carrito está vacío. Agrega productos antes de pagar.");
+                return;
+            }
+
+            const confirmPurchase = confirm(`💳 ¿Deseas confirmar la compra de ${cart.reduce((sum, item) => sum + item.quantity, 0)} productos con pago ${method}?`);
+            if (confirmPurchase) {
+                alert("🎉 Muchas gracias, tu compra ha sido realizada con éxito.");
+                localStorage.removeItem("cart");
+                renderCart();
+            }
+        }
+
+        payOnlineBtn.addEventListener("click", () => handlePayment("en línea"));
+        payCashBtn.addEventListener("click", () => handlePayment("contraentrega"));
+
+    });
+    </script>
+
+</body>
+</html>

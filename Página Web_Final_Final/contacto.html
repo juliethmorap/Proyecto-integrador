@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y PQRS - C&J Detalles</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <a href="https://wa.me/573502815300?text=Hola,%20me%20interesa%20un%20producto" class="whatsapp-float" target="_blank" aria-label="Chatear por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header class="main-header">
+        <div class="header-content container">
+            <div class="logo">
+                <img src="./Logo C&J Transp.png" alt="Logo C&J Detalles" style="height: 180px;">
+            </div>
+            <nav class="user-options">
+                <span id="user-greeting" style="display: none;"></span>
+                <a href="login.html" id="login-link"><i class="fas fa-user"></i> Iniciar Sesión</a>
+                <a href="#" id="logout-link" style="display: none;"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                <a href="/checkout.html"><i class="fas fa-shopping-cart"></i> Carrito</a>
+            </nav>
+        </div>
+    </header>
+
+  <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="./Quienessomos.html">Nuestra empresa</a></li>
+                <li><a href="/index.html#catalogo">Catálogo de Productos</a></li>
+                <li><a href="./contacto.html">Contacto</a></li>
+                <li><a href="testimonios.html" class="active">Testimonios</a></li>
+                <li><a href="/promociones.html">Promociones/Temporada</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container page-content">
+        <h1 class="page-title">✨ Contáctanos y Envíanos tus PQRS ✨</h1>
+        
+        <section class="contact-grid">
+            
+            <div class="social-contact-section">
+                <h2>¡Hablemos de tus ideas!</h2>
+                <p>Para consultas rápidas, pedidos personalizados o asesorías, escríbenos a través de nuestras redes sociales.</p>
+                
+                <div class="social-links-list">
+                    <a href="https://wa.me/573502815300" target="_blank" class="social-item whatsapp">
+                        <i class="fab fa-whatsapp"></i> 
+                        <span>WhatsApp Business</span>
+                        <small>Respuesta Inmediata</small>
+                    </a>
+                    <a href="https://www.instagram.com/cyjdetalles1?igsh=N3hibGtydXM2MjU4" target="_blank" class="social-item instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram (@cyjdetalles1)</span>
+                        <small>Síguenos y entérate de las novedades</small>
+                    </a>
+                    <a href="https://www.facebook.com" target="_blank" class="social-item facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Facebook (CYJ Detalles)</span>
+                     
+                    </a>
+                </div>
+            </div>
+
+            <div class="pqrs-form-container">
+                <h2>Formulario de PQRS</h2>
+                <p class="pqrs-intro">Usa este formulario para enviarnos formalmente una Petición, Queja, Reclamo o Sugerencia. Nuestro equipo te responderá en un plazo máximo de 48 horas hábiles.</p>
+                
+                <form action="#" method="POST" class="pqrs-form">
+                    <div class="form-group">
+                        <label for="nombre"><i class="fas fa-user"></i> Nombre Completo (*)</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cedula"><i class="fas fa-id-card"></i> Cédula (*)</label>
+                            <input type="text" id="cedula" name="cedula" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono"><i class="fas fa-phone"></i> Teléfono (*)</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Correo Electrónico (*)</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha_pedido"><i class="fas fa-calendar-alt"></i> Fecha de Pedido (Opcional)</label>
+                            <input type="date" id="fecha_pedido" name="fecha_pedido">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="observaciones"><i class="fas fa-comment-dots"></i> Observaciones / Detalle de la PQRS (*)</label>
+                        <textarea id="observaciones" name="observaciones" rows="5" required></textarea>
+                    </div>
+
+                    <p class="required-note">Los campos marcados con (*) son obligatorios.</p>
+                    
+                    <button type="submit" class="btn-submit">Enviar PQRS</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content container">
+            <div class="social-media">
+                <a href="https://wa.me/573502815300" target="_blank" aria-label="Nuestro Whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com" target="_blank" aria-label="Nuestro Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/cyjdetalles1?igsh=N3hibGtydXM2MjU4" target="_blank" aria-label="Nuestro Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="copyright">
+                Copyright C&J Detalles - 2026. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="./index.js"></script>
+</body>
+</html>
